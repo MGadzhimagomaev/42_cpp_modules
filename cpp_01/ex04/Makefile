@@ -20,7 +20,6 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 	rm -f *.replace
-	rm -r -f tests/
 
 re: fclean all
 
