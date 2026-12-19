@@ -5,14 +5,13 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 SRCS     = main.cpp
 OBJS     = $(SRCS:.cpp=.o)
-HEADERS  = Zombie.hpp
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp $(HEADERS)
+%.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
