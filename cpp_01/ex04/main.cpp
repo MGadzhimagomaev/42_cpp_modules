@@ -60,10 +60,10 @@ int	main(int argc, char **argv)
 	std::ofstream	outfile(outname.c_str());
 	if (!outfile.is_open())
 	{
-		std::cout << "Error: Failed to save to " << outname << std::endl;
+		std::cerr << "Error: Failed to save to " << outname << std::endl;
+		return (1);
 	}
 	outfile << output;
-	// std::cout << result;
 
 	return 0;
 }
