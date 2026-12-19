@@ -2,7 +2,9 @@
 
 int	main(void)
 {
-	Zombie* horde = zombieHorde(5, "Foo");
+	int n = 5;
+
+	Zombie* horde = zombieHorde(n, "Foo");
 
 	if(!horde) {
 		std::cout << "Failed to create zombieHorde." << std::endl;
@@ -12,7 +14,7 @@ int	main(void)
 		std::cout << "Created zombieHorde!" << std::endl << std::endl;
 	}
 
-	for (int i = 0; i < 5; i++)
+	for (int i = 0; i < n; i++)
 		horde[i].announce();
 
 	std::cout << std::endl;
