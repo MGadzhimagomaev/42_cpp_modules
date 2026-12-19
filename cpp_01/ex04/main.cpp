@@ -9,13 +9,14 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 
-	std::string filename = argv[0];
-	std::string s1 = argv[1];
-	std::string s2 = argv[2];
+	std::string filename = argv[1];
+	std::string s1 = argv[2];
+	std::string s2 = argv[3];
 
-	if (s1 == "")
+	if (s1.empty())
 	{
 		std::cerr << "s1 should not be empty.";
 	}
+
 	return 0;
 }
