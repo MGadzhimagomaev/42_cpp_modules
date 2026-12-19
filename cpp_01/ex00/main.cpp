@@ -8,6 +8,7 @@ int	main(void)
 	std::cout << std::endl << "Creating on heap: " << std::endl;
 
 	Zombie* zombie = newZombie("Foo");
+	zombie -> announce();
 	delete zombie;
 
 	return 0;
