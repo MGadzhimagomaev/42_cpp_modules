@@ -12,8 +12,9 @@ std::string replaceAllOccurences(const std::string& content, const std::string& 
 		{
 			output	+= content.substr(start, pos - start);
 			output	+= s2;
-			start	= pos + s2.length();
+			start	= pos + s1.length();
 			pos		= content.find(s1, start);
+			output	+= content.substr(start);
 		}
 		return output;
 	}
@@ -54,7 +55,8 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 
-	std::cout << replaceAllOccurences(filename, s1, s2);
+	std::string result = replaceAllOccurences(content, s1, s2);
+	std::cout << result;
 
 	return 0;
 }
