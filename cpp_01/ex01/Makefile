@@ -1,11 +1,11 @@
-NAME     = phonebook
+NAME     = zombieHorde
 
 CXX      = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS     = *.cpp
+SRCS     = main.cpp Zombie.cpp zombieHorde.cpp
 OBJS     = $(SRCS:.cpp=.o)
-HEADERS  = *.hpp
+HEADERS  = Zombie.hpp
 
 all: $(NAME)
 

@@ -14,5 +14,5 @@ void Zombie::announce(void)
 
 void Zombie::giveName(std::string name)
 {
-	name = _name;
+	_name = name;
 }

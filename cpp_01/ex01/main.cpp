@@ -2,14 +2,25 @@
 
 int	main(void)
 {
-	// std::cout << "Creating on stack: " << std::endl;
-	// randomChump("Foo_stack");
+	Zombie* horde = zombieHorde(5, "Foo");
 
-	// std::cout << std::endl << "Creating on heap: " << std::endl;
+	if(!horde) {
+		std::cout << "Failed to create zombieHorde." << std::endl;
+		return 1;
+	}
+	else {
+		std::cout << "Created zombieHorde!" << std::endl << std::endl;
+	}
 
-	// Zombie* zombie = newZombie("Foo_heap");
-	// zombie->announce();
-	// delete zombie;
+	for (int i = 0; i < 5; i++)
+		horde[i].announce();
 
+	std::cout << std::endl;
+
+	delete[] horde;
+
+	std::cout << std::endl;
+
+	std::cout << "Killed zombieHorde!" << std::endl;
 	return 0;
 }
