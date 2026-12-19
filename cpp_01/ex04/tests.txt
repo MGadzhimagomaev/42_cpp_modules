@@ -1,0 +1,115 @@
+ex04 - sedIsForLosers - manual tests
+====================================
+
+Setup (run once, inside the ex04 folder):
+
+make
+printf "hello world\nhello 42 Berlin\nthis line has no greeting\nhello hello hello\n" > test.txt
+printf "" > empty.txt
+printf "one two three" > nonewline.txt
+
+test.txt contains:
+hello world
+hello 42 Berlin
+this line has no greeting
+hello hello hello
+
+
+1. Normal replace
+
+./sedIsForLosers test.txt hello bye && cat test.txt.replace
+
+Expected:
+bye world
+bye 42 Berlin
+this line has no greeting
+bye bye bye
+
+
+2. Word that is not in the file
+
+./sedIsForLosers test.txt banana apple && diff test.txt test.txt.replace
+
+Expected: no output (the two files are the same)
+
+
+3. Empty s2 (deletes "hello ")
+
+./sedIsForLosers test.txt "hello " "" && cat test.txt.replace
+
+Expected:
+world
+42 Berlin
+this line has no greeting
+hello
+
+
+4. s2 contains s1 (must not loop forever)
+
+./sedIsForLosers test.txt l ll && cat test.txt.replace
+
+Expected:
+hellllo worlld
+hellllo 42 Berllin
+this lline has no greeting
+hellllo hellllo hellllo
+
+
+5. s1 with a space
+
+./sedIsForLosers test.txt "hello world" "hi there" && cat test.txt.replace
+
+Expected:
+hi there
+hello 42 Berlin
+this line has no greeting
+hello hello hello
+
+
+6. Empty file
+
+./sedIsForLosers empty.txt hello bye && wc -c empty.txt.replace
+
+Expected: 0 empty.txt.replace
+
+
+7. Last line without a newline (none must be added)
+
+./sedIsForLosers nonewline.txt three 3 && cat -e nonewline.txt.replace
+
+Expected: one two 3   (no $ at the end = no newline was added)
+
+
+8. Wrong number of arguments
+
+./sedIsForLosers test.txt hello
+
+Expected: an error message
+
+
+9. Empty s1
+
+./sedIsForLosers test.txt "" bye
+
+Expected: an error message
+
+
+10. File does not exist
+
+./sedIsForLosers nofile.txt hello bye ; ls nofile.txt.replace
+
+Expected: an error message, and ls says the .replace file does not exist
+
+
+11. Folder instead of a file
+
+./sedIsForLosers . hello bye
+
+Expected: an error message
+
+
+12. Memory leaks
+
+valgrind --leak-check=full ./sedIsForLosers test.txt hello bye
+
+Expected: All heap blocks were freed -- no leaks are possible

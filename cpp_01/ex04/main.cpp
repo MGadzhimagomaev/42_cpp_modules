@@ -14,8 +14,8 @@ std::string replaceAllOccurences(const std::string& content, const std::string& 
 			output	+= s2;
 			start	= pos + s1.length();
 			pos		= content.find(s1, start);
-			output	+= content.substr(start);
 		}
+		output	+= content.substr(start);
 		return output;
 	}
 
@@ -23,7 +23,7 @@ int	main(int argc, char **argv)
 {
 	if (argc != 4)
 	{
-		std::cerr << "Wrong number of arguments." << std::endl;
+		std::cerr << "Error: Wrong number of arguments." << std::endl;
 		return (1);
 	}
 
@@ -33,14 +33,14 @@ int	main(int argc, char **argv)
 
 	if (s1.empty())
 	{
-		std::cerr << "s1 should not be empty." << std::endl;
+		std::cerr << "Error: s1 should not be empty." << std::endl;
 		return (1);
 	}
 
 	std::ifstream	infile(filename.c_str());
 	if(!infile.is_open())
 	{
-		std::cerr << "Failed to open the file: \"" << filename << "\"." << std::endl;
+		std::cerr << "Error: Failed to open the file: \"" << filename << "\"." << std::endl;
 		return (1);
 	}
 
@@ -51,12 +51,19 @@ int	main(int argc, char **argv)
 	
 	if (infile.bad())
 	{
-		std::cerr << "Failed to copy the file: \"" << filename << "\"." << std::endl;
+		std::cerr << "Error: Failed to copy the file: \"" << filename << "\"." << std::endl;
 		return (1);
 	}
+	std::string output = replaceAllOccurences(content, s1, s2);
 
-	std::string result = replaceAllOccurences(content, s1, s2);
-	std::cout << result;
+	std::string		outname = filename + ".replace";
+	std::ofstream	outfile(outname.c_str());
+	if (!outfile.is_open())
+	{
+		std::cout << "Error: Failed to save to " << outname << std::endl;
+	}
+	outfile << output;
+	// std::cout << result;
 
 	return 0;
 }
