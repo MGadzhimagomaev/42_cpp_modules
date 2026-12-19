@@ -2,6 +2,22 @@
 #include <string>
 #include <fstream>
 
+std::string replaceAllOccurences(const std::string& content, const std::string& s1, const std::string& s2)
+	{
+		std::string				output;
+		std::string::size_type	start = 0;
+		std::string::size_type	pos = content.find(s1, start);
+
+		while (pos != std::string::npos)
+		{
+			output	+= content.substr(start, pos - start);
+			output	+= s2;
+			start	= pos + s2.length();
+			pos		= content.find(s1, start);
+		}
+		return output;
+	}
+
 int	main(int argc, char **argv)
 {
 	if (argc != 4)
@@ -38,7 +54,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 
-	std::cout << content;
-	
+	std::cout << replaceAllOccurences(filename, s1, s2);
+
 	return 0;
 }
