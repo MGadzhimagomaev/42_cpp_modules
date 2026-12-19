@@ -3,9 +3,9 @@ NAME     = violence
 CXX      = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS     = main.cpp Zombie.cpp zombieHorde.cpp
+SRCS     = main.cpp Weapon.cpp HumanA.cpp HumanB.cpp
 OBJS     = $(SRCS:.cpp=.o)
-HEADERS  = Zombie.hpp
+HEADERS  = Weapon.hpp HumanA.hpp HumanB.hpp
 
 all: $(NAME)
 
