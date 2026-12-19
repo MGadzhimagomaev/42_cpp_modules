@@ -2,8 +2,13 @@
 
 int	main(void)
 {
-	Zombie* zombie = newZombie("Foo");
+	std::cout << "Creating on stack: " << std::endl;
+	randomChump("Foo");
 
+	std::cout << std::endl << "Creating on heap: " << std::endl;
+
+	Zombie* zombie = newZombie("Foo");
 	delete zombie;
+
 	return 0;
 }
