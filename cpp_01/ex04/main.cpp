@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <fstream>
 
 int	main(int argc, char **argv)
 {
@@ -19,5 +20,25 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 
+	std::ifstream	infile(filename.c_str());
+	if(!infile.is_open())
+	{
+		std::cerr << "Failed to open the file: \"" << filename << "\"." << std::endl;
+		return (1);
+	}
+
+	std::string content;
+	char	c;
+	while (infile.get(c))
+		content+=c;
+	
+	if (infile.bad())
+	{
+		std::cerr << "Failed to copy the file: \"" << filename << "\"." << std::endl;
+		return (1);
+	}
+
+	std::cout << content;
+	
 	return 0;
 }
