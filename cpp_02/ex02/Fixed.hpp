@@ -27,8 +27,22 @@ class	Fixed{
 		bool operator!=(const Fixed& other) const;
 
 		//arithmetic operators
+		Fixed	operator + (const Fixed& other) const;
+		Fixed	operator - (const Fixed& other) const;
+		Fixed	operator * (const Fixed& other) const;
+		Fixed	operator / (const Fixed& other) const;
 
 		//increment / decrement operators
+		Fixed&	operator ++ (void);
+		Fixed	operator ++ (int);
+		Fixed&	operator -- (void);
+		Fixed	operator -- (int);
+
+		//min & max operators
+		static Fixed&		min(Fixed& a, Fixed& b);
+		static const Fixed&	min(const Fixed& a, const Fixed& b);
+		static Fixed&		max(Fixed& a, Fixed& b);
+		static const Fixed&	max(const Fixed& a, const Fixed& b);
 
 	private:
 		int					_value;
