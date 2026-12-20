@@ -61,3 +61,38 @@ std::ostream&	operator<<(std::ostream& out, const Fixed& fixed)
 	out << fixed.toFloat();
 	return out;
 }
+
+/* ---------- comparison: comparing the raw values ---------- */
+
+bool	Fixed::operator > (const Fixed& other) const
+{
+	return _value > other._value;
+}
+
+bool	Fixed::operator < (const Fixed& other) const
+{
+	return _value < other._value;
+}
+
+bool	Fixed::operator >= (const Fixed& other) const
+{
+	return _value >= other._value;
+}
+
+bool	Fixed::operator <= (const Fixed& other) const
+{
+	return _value <= other._value;
+}
+
+bool	Fixed::operator == (const Fixed& other) const
+{
+	return _value == other._value;
+}
+
+bool	Fixed::operator != (const Fixed& other) const
+{
+	return _value != other._value;
+}
+
+		//arithmetic operators
+		//increment / decrement operators

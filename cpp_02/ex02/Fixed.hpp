@@ -18,12 +18,17 @@ class	Fixed{
 		float toFloat(void) const;
 		int toInt(void) const;
 
+		//comparison operators
 		bool operator>(const Fixed& other) const;
 		bool operator<(const Fixed& other) const;
 		bool operator>=(const Fixed& other) const;
 		bool operator<=(const Fixed& other) const;
 		bool operator==(const Fixed& other) const;
 		bool operator!=(const Fixed& other) const;
+
+		//arithmetic operators
+
+		//increment / decrement operators
 
 	private:
 		int					_value;
