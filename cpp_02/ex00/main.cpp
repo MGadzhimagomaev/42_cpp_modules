@@ -1,8 +1,11 @@
 #include "Fixed.hpp"
 
 int main( void ) {
+	// OCF: Default constructor
 	Fixed a;
+	// OCF: Copy constructor
 	Fixed b( a );
+	// OCF: Copy assignment operator
 	Fixed c;
 	c = b;
 	std::cout << a.getRawBits() << std::endl;

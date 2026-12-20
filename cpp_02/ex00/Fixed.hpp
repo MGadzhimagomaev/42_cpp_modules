@@ -6,10 +6,15 @@
 class	Fixed{
 
 	public:
+		// OCF: Default constructor
 		Fixed(void);
+		// OCF: Copy constructor
 		Fixed(const Fixed& other);
+		// OCF: Copy assignment operator
 		Fixed& operator = (const Fixed& other);
+		// OCF: Destructor
 		~Fixed(void);
+
 		int		getRawBits ( void ) const;
 		void	setRawBits( int const raw );
 
