@@ -16,7 +16,7 @@ ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
     _attackDamage = 20;
 }
 
-ScavTrap::ScavTrap(const ClapTrap& other) : ClapTrap(other)
+ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other)
 {
 	std::cout << "ScavTrap copy constructor called" << std::endl;
 }
