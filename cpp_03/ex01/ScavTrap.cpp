@@ -3,6 +3,9 @@
 ScavTrap::ScavTrap() : ClapTrap()
 {
 	std::cout << "ScavTrap default constructor called" << std::endl;
+    _hitPoints = 100;
+    _energyPoints = 50;
+    _attackDamage = 20;
 }
 
 ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
@@ -13,10 +16,9 @@ ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
     _attackDamage = 20;
 }
 
-ScavTrap::ScavTrap(const ClapTrap& other)
+ScavTrap::ScavTrap(const ClapTrap& other) : ClapTrap(other)
 {
 	std::cout << "ScavTrap copy constructor called" << std::endl;
-    ClapTrap(other);
 }
 
 ScavTrap& ScavTrap::operator= (const ScavTrap& other)
@@ -29,7 +31,6 @@ ScavTrap& ScavTrap::operator= (const ScavTrap& other)
 ScavTrap::~ScavTrap() 
 {
 	std::cout << "ScavTrap " << _name << " destructor called" << std::endl;
-    ~ClapTrap();
 }
 
 
