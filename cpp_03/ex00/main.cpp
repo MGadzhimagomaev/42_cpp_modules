@@ -10,7 +10,7 @@ int main(void)
     vaz.takeDamage(3);
     vaz.beRepaired(2);
 
-    std::cout << std::endl << "Attack limit test:" << std::endl << std::endl;
+    std::cout << std::endl << "Energy test:" << std::endl << std::endl;
 
     for (int i = 1; i <= 10; i++)
     {
