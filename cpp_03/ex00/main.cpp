@@ -34,6 +34,7 @@ int main(void)
     std::cout << std::endl << "Copy Constructor test:" << std::endl << std::endl;
     ClapTrap b(vvp); 
     b = vvp;
+    b.setName("b");
 
     return 0;
 }

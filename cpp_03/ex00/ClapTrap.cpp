@@ -73,3 +73,8 @@ void ClapTrap::beRepaired(unsigned int amount)
     _hitPoints += amount;
     std::cout << "ClapTrap " << _name << " repaired " << amount << " points and has " << _hitPoints << " hit points left." << std::endl;
 }
+
+void ClapTrap::setName(const std::string& name)
+{
+    _name = name;
+}
