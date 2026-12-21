@@ -10,6 +10,14 @@ int main(void)
     vaz.takeDamage(3);
     vaz.beRepaired(2);
 
+    std::cout << std::endl << "Attack limit test:" << std::endl << std::endl;
+
+    for (int i = 1; i <= 10; i++)
+    {
+        std::cout << "Attack number " << i << ": ";
+        vvp.attack("vaz");
+    }
+
     std::cout << std::endl << "Defeat test:" << std::endl << std::endl;
 
     for (int i = 1; i <= 11; i++)
