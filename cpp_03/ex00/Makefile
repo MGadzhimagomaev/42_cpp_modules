@@ -1,10 +1,10 @@
-NAME     = claptrap
+NAME	 = claptrap
 
-CXX      = c++
+CXX	  = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS     = main.cpp ClapTrap.cpp
-OBJS     = $(SRCS:.cpp=.o)
+SRCS	 = main.cpp ClapTrap.cpp
+OBJS	 = $(SRCS:.cpp=.o)
 HEADERS  = ClapTrap.hpp
 
 all: $(NAME)
