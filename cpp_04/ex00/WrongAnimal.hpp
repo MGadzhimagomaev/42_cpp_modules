@@ -4,8 +4,13 @@
 #include <iostream>
 #include <string>
 
-class WrongAnimal{
+class WrongAnimal
+{
 	public:
+		WrongAnimal();
+		WrongAnimal(const WrongAnimal& other);
+		WrongAnimal& operator= (const WrongAnimal& other);
+		~WrongAnimal();
 		void				makeSound() const;
 		const WrongAnimal*	getType() const;
 
