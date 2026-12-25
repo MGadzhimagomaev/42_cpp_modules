@@ -1,6 +1,6 @@
 #include "Animal.hpp"
 
-Animal::Animal() 
+Animal::Animal() : type("Unknown")
 {
     std::cout << "Animal default constructor called" << std::endl;
 }
