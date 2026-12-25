@@ -12,7 +12,7 @@ class Animal
 		Animal& operator= (const Animal& other);
 		~Animal();
 		void	makeSound() const;
-		const Animal*	getType() const;
+		const std::string	getType() const;
 
 	protected:
 		std::string type;
