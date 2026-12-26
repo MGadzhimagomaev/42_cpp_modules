@@ -36,12 +36,12 @@ void	Cat::makeSound() const
     std::cout << "Miau" << std::endl;
 }
 
-void Dog::setIdea(int i, const std::string& idea)
+void Cat::setIdea(int i, const std::string& idea)
 {
     brain->setIdea(i, idea);
 }
 
-void Dog::getIdea(int i)
+void Cat::getIdea(int i)
 {
     brain->getIdea(i);
 }
