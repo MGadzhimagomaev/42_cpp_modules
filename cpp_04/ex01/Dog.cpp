@@ -34,3 +34,13 @@ void	Dog::makeSound() const
 {
     std::cout << "Gav" << std::endl;
 }
+
+void Dog::setIdea(int i, const std::string& idea)
+{
+    brain->setIdea(i, idea);
+}
+
+void Dog::getIdea(int i)
+{
+    brain->getIdea(i);
+}

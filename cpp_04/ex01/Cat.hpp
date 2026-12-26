@@ -14,6 +14,8 @@ class Cat : public Animal
 		Cat& operator= (const Cat& other);
 		~Cat();
 		void	makeSound() const;
+		void	setIdea(int i, const std::string& idea);
+		void	getIdea(int i);
 
 	private:
 		Brain* brain;
