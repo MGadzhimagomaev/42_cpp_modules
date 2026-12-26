@@ -39,5 +39,8 @@ void	Brain::setIdea(int i, const std::string& idea)
 
 void	Brain::getIdea(int i)
 {
-    std::cout << "Idea #" << i << ": " << ideas[i] << std::endl;
+    if (!(i >= 0 && i < 100))
+        std::cout << "Please select index between 0 and 99" << std::endl;
+    else
+        std::cout << "Idea #" << i << ": " << ideas[i] << std::endl;
 }
