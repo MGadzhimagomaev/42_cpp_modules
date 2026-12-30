@@ -24,7 +24,7 @@ Bureaucrat& Bureaucrat::operator= (const Bureaucrat& other) {
 }
 
 Bureaucrat::~Bureaucrat() {
-	std::cout << "Destructor called" << std::endl;
+	std::cout << _name << " destructor called" << std::endl;
 }
 
 const std::string&	Bureaucrat::getName() const {
@@ -44,16 +44,28 @@ const char * Bureaucrat::GradeTooLowException::what() const throw() {
 }
 
 void	Bureaucrat::incrementGrade() {
-	if (_grade == 1)
-		throw GradeTooHighException();
-	else 
-		_grade--;
+	try {
+		if (_grade == 1)
+			throw GradeTooHighException();
+		else 
+			_grade--;
+	}
+	catch (std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
+	}
 }
 void	Bureaucrat::decrementGrade() {
-	if (_grade == 150)
-		throw GradeTooLowException();
-	else 
-		_grade++;
+	try {
+		if (_grade == 150)
+			throw GradeTooLowException();
+		else 
+			_grade++;
+	}
+	catch (std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
+	}
 }
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& b)
