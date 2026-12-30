@@ -6,22 +6,30 @@
 
 class	Bureaucrat {
 	public:
-		const std::string&	getName();
-		int getGrade();
+		Bureaucrat();
+		Bureaucrat(const std::string& _name, int _grade);
+		Bureaucrat(const Bureaucrat& other);
+		Bureaucrat& operator=(const Bureaucrat& other);
+		~Bureaucrat();
 
 		class	GradeTooHighException : public std::exception
 		{
-			const char * what() const throw();
+			public:
+				const char * what() const throw();
 		};
 
 		class	GradeTooLowException : public std::exception
 		{
-			const char * what() const throw();
+			public:
+				const char * what() const throw();
 		};
 
+		const std::string&	getName();
+		int getGrade();
+
 	private:
-		int			_grade;
-		std::string	_name;
+		const std::string	_name;
+		int					_grade;
 };
 
 #endif
