@@ -14,14 +14,25 @@ int	main()
 			std::cout << e.what() << std::endl;
 		}
 	}
-	std::cout<< std::endl << "---Trying to promote" << a.getName() << "---" << std::endl;
+	std::cout<< std::endl << "---Trying to promote " << a.getName() << "---" << std::endl;
 	a.incrementGrade();
 	std::cout << a << std::endl<< std::endl;
 
 	std::cout << "----------Test 2: Name constructor----------" << std::endl;
+	std::cout<< std::endl << "---Trying to create one with grade too high---" << std::endl;
 	{
 		try {
 			Bureaucrat b("notDefault", 0);
+			std::cout << b << std::endl;
+		}
+		catch (std::exception& e) {
+			std::cout << e.what() << std::endl;
+		}
+	}
+	std::cout<< std::endl << "---Trying to create one with grade too low---" << std::endl;
+	{
+		try {
+			Bureaucrat b("notDefault", 151);
 			std::cout << b << std::endl;
 		}
 		catch (std::exception& e) {
