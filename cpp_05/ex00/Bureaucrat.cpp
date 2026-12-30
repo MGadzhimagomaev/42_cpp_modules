@@ -44,28 +44,16 @@ const char * Bureaucrat::GradeTooLowException::what() const throw() {
 }
 
 void	Bureaucrat::incrementGrade() {
-	try {
-		if (_grade == 1)
-			throw GradeTooHighException();
-		else 
-			_grade--;
-	}
-	catch (std::exception& e)
-	{
-		std::cout << e.what() << std::endl;
-	}
+	if (_grade == 1)
+		throw GradeTooHighException();
+	else 
+		_grade--;
 }
 void	Bureaucrat::decrementGrade() {
-	try {
-		if (_grade == 150)
-			throw GradeTooLowException();
-		else 
-			_grade++;
-	}
-	catch (std::exception& e)
-	{
-		std::cout << e.what() << std::endl;
-	}
+	if (_grade == 150)
+		throw GradeTooLowException();
+	else 
+		_grade++;
 }
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& b)
