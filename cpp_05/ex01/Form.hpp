@@ -13,12 +13,31 @@ class	Form {
 		Form& operator=(const Form& other);
 		~Form();
 
+	void	beSigned(const	Bureaucrat& b);
+	void	getName()	const;
+	void	getSignStatus()	const;
+	void	getGradeToSign()	const;
+	void	getGradeToExecute()	const;
+
+	class GradeTooHighException : public std::exception
+	{
+		public:
+			const char * what() const throw();
+	}
+
+	class GradeTooLowException : public std::exception
+	{
+		public:
+			const char * what() const throw();
+	}
+
 	private:
 		const std::string	_name;
 		bool				_isSigned;
-		const int					_gradeToSign;
+		const int			_gradeToSign;
+		const int			_gradeToExecute;
 };
 
-std::ostream& operator<<(std::ostream& out, const Bureaucrat& b);
+std::ostream& operator<<(std::ostream& out, const Form& b);
 
 #endif
