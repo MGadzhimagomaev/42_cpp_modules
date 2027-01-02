@@ -51,11 +51,11 @@ int		Form::getGradeToExecute()	const {
 }
 
 const char * Form::GradeTooHighException::what() const throw() {
-	return "Exception: Grade too high!";
+	return "the grade is too high!";
 }
 
 const char * Form::GradeTooLowException::what() const throw() {
-	return "Exception: Grade too low!";
+	return "the grade is too low!";
 }
 
 std::ostream& operator<<(std::ostream& out, const Form& f)

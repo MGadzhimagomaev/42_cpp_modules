@@ -2,59 +2,50 @@
 
 int	main()
 {
-	std::cout << "----------Test 1: Creating form----------" << std::endl;
+	std::cout << "----------Test 1: Form constructors----------" << std::endl;
 	Form f1;
+	std::cout << f1 << std::endl;
+	Form permit("Permit", 50, 25);
+	std::cout << permit << std::endl;
+	std::cout<< std::endl << "---Trying to create one with grade to sign too high---" << std::endl;
+	{
+		try {
+		Form f("tooHigh", 0, 25);
+		std::cout << f << std::endl;
+		}
+		catch (std::exception& e) {
+			std::cout << e.what() << std::endl;
+		}
+	}
+	std::cout<< std::endl << "---Trying to create one with grade to execute too low---" << std::endl;
+	{
+		try {
+			Form f("tooLow", 50, 151);
+			std::cout << f << std::endl;
+		}
+		catch (std::exception& e) {
+			std::cout << e.what() << std::endl;
+		}
+	}
+	std::cout << std::endl;
 
-	Bureaucrat a;
-	std::cout << a << std::endl;
-	std::cout<< std::endl << "---Trying to demote " << a.getName() << "---" << std::endl;
-	{
-		try {
-			a.decrementGrade();
-		}
-		catch (std::exception& e) {
-			std::cout << e.what() << std::endl;
-		}
-	}
-	std::cout<< std::endl << "---Trying to promote " << a.getName() << "---" << std::endl;
-	a.incrementGrade();
-	std::cout << a << std::endl<< std::endl;
+	std::cout << "----------Test 2: Signing----------" << std::endl;
+	Bureaucrat low("Low", 51);
+	Bureaucrat exact("Exact", 50);
+	std::cout << low << std::endl << exact << std::endl;
+	std::cout<< std::endl << "---" << low.getName() << " tries to sign " << permit.getName() << "---" << std::endl;
+	low.signForm(permit); // signForm catches the exception itself
+	std::cout << permit << std::endl;
+	std::cout<< std::endl << "---" << exact.getName() << " tries to sign " << permit.getName() << "---" << std::endl;
+	exact.signForm(permit); // grade 50 is exactly enough for a form that needs 50
+	std::cout << permit << std::endl << std::endl;
 
-	std::cout << "----------Test 2: Name constructor----------" << std::endl;
-	std::cout<< std::endl << "---Trying to create one with grade too high---" << std::endl;
-	{
-		try {
-			Bureaucrat b("notDefault", 0);
-			std::cout << b << std::endl;
-		}
-		catch (std::exception& e) {
-			std::cout << e.what() << std::endl;
-		}
-	}
-	std::cout<< std::endl << "---Trying to create one with grade too low---" << std::endl;
-	{
-		try {
-			Bureaucrat b("notDefault", 151);
-			std::cout << b << std::endl;
-		}
-		catch (std::exception& e) {
-			std::cout << e.what() << std::endl;
-		}
-	}
-	Bureaucrat b("notDefault", 1);
-	std::cout << std::endl << b << std::endl;
-	std::cout<< std::endl << "---Trying to promote " << b.getName() << "---" << std::endl;
-	{
-		try {
-			b.incrementGrade();
-		}
-		catch (std::exception& e) {
-			std::cout << e.what() << std::endl;
-		}
-	}
-	std::cout<< std::endl << "---Trying to demote " << b.getName() << "---" << std::endl;
-	b.decrementGrade();
-	std::cout << b << std::endl<< std::endl;
+	std::cout << "----------Test 3: Copying a signed form----------" << std::endl;
+	Form copy(permit);
+	std::cout << copy << std::endl;
+	Form other("Other", 100, 100);
+	other = permit; // keeps its own name and grades, takes only the signed status
+	std::cout << other << std::endl << std::endl;
 
 	return 0;
 }

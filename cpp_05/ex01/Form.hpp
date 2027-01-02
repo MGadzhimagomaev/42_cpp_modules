@@ -14,23 +14,23 @@ class	Form {
 		Form& operator=(const Form& other);
 		~Form();
 
-	void				beSigned(const	Bureaucrat& b);
-	const std::string	getName()	const;
-	bool				getSignStatus()	const;
-	int					getGradeToSign()	const;
-	int					getGradeToExecute()	const;
+		void				beSigned(const	Bureaucrat& b);
+		const std::string	getName()	const;
+		bool				getSignStatus()	const;
+		int					getGradeToSign()	const;
+		int					getGradeToExecute()	const;
 
-	class GradeTooHighException : public std::exception
-	{
-		public:
-			const char * what() const throw();
-	};
+		class GradeTooHighException : public std::exception
+		{
+			public:
+				const char * what() const throw();
+		};
 
-	class GradeTooLowException : public std::exception
-	{
-		public:
-			const char * what() const throw();
-	};
+		class GradeTooLowException : public std::exception
+		{
+			public:
+				const char * what() const throw();
+		};
 
 	private:
 		const std::string	_name;
