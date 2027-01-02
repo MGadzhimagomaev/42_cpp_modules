@@ -5,7 +5,7 @@ RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72, 45
 	std::cout << "RobotomyRequestForm default constructor called" << std::endl;
 }
 
-RobotomyRequestForm::RobotomyRequestForm(const std::string& target) : AForm("RobotomyRequestForm", 145, 137), _target(target) {
+RobotomyRequestForm::RobotomyRequestForm(const std::string& target) : AForm("RobotomyRequestForm", 72, 45), _target(target) {
 	std::cout << "RobotomyRequestForm target constructor called" << std::endl;
 }
 
@@ -28,5 +28,5 @@ void	RobotomyRequestForm::executeAction() const {
 	if (std::rand() % 2 == 1)
 		std::cout << _target << " has been robotomized successfully" << std::endl;
 	else
-		std::cout <<" The robotomy on " << _target << "failed" << std::endl;
+		std::cout <<" The robotomy on " << _target << " failed" << std::endl;
 }

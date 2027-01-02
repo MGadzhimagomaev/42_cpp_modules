@@ -75,7 +75,7 @@ void	Bureaucrat::signForm(AForm& f)
 	}
 }
 
-void	Bureaucrat::executeForm(const AForm& f)
+void	Bureaucrat::executeForm(const AForm& f) const
 {
 	try {
 		f.execute(*this);
