@@ -13,10 +13,12 @@ class	PresidentialPardonForm : public AForm {
 		PresidentialPardonForm(const PresidentialPardonForm& other);
 		PresidentialPardonForm& operator=(const PresidentialPardonForm& other);
 		virtual ~PresidentialPardonForm();
-		virtual void 		executeAction() const;
 
 	private:
 		const std::string	_target;
+
+	protected:
+		void	executeAction() const;
 };
 
 #endif

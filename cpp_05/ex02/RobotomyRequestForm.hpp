@@ -13,12 +13,12 @@ class	RobotomyRequestForm : public AForm {
 		RobotomyRequestForm(const RobotomyRequestForm& other);
 		RobotomyRequestForm& operator=(const RobotomyRequestForm& other);
 		virtual ~RobotomyRequestForm();
-		virtual void 		executeAction() const;
 
 	private:
 		const std::string	_target;
-};
 
-std::ostream& operator<<(std::ostream& out, const AForm& b);
+	protected:
+		void	executeAction() const;
+};
 
 #endif

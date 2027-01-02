@@ -1,6 +1,7 @@
 #include "RobotomyRequestForm.hpp"
+#include <cstdlib>
 
-RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 145, 137), _target("Default") {
+RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72, 45), _target("Default") {
 	std::cout << "RobotomyRequestForm default constructor called" << std::endl;
 }
 
@@ -23,5 +24,9 @@ RobotomyRequestForm::~RobotomyRequestForm() {
 }
 
 void	RobotomyRequestForm::executeAction() const {
-
+	std::cout << "Drilling noise" << std::endl;
+	if (std::rand() % 2 == 1)
+		std::cout << _target << " has been robotomized successfully" << std::endl;
+	else
+		std::cout <<" The robotomy on " << _target << "failed" << std::endl;
 }

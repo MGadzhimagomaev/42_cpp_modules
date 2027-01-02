@@ -23,6 +23,23 @@ ShrubberyCreationForm::~ShrubberyCreationForm() {
 	std::cout << "ShrubberyCreationForm destructor called" << std::endl;
 }
 
-void	ShrubberyCreationForm::executeAction() const {
+const char * ShrubberyCreationForm::FileOpenException::what() const throw() {
+	return "File could not be created!";
+}
 
+void	ShrubberyCreationForm::executeAction() const {
+	std::string fileName = _target + "_shrubbery";
+	std::ofstream file(fileName.c_str());
+
+	if (!file.is_open())
+		throw FileOpenException();
+	for (int i = 0; i < 3; i++)
+		{
+			file << " /\\" << std::endl;
+			file << " / \\" << std::endl;
+			file << " / \\" << std::endl;
+			file << " /______\\" << std::endl;
+			file << " ||" << std::endl;
+			file << std::endl;
+		}
 }

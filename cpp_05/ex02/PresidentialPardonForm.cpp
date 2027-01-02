@@ -1,6 +1,6 @@
 #include "PresidentialPardonForm.hpp"
 
-PresidentialPardonForm::PresidentialPardonForm() : AForm("PresidentialPardonForm", 145, 137), _target("Default") {
+PresidentialPardonForm::PresidentialPardonForm() : AForm("PresidentialPardonForm", 25, 5), _target("Default") {
 	std::cout << "PresidentialPardonForm default constructor called" << std::endl;
 }
 
@@ -23,5 +23,5 @@ PresidentialPardonForm::~PresidentialPardonForm() {
 }
 
 void	PresidentialPardonForm::executeAction() const {
-
+	std::cout << _target << " has been pardoned by Zaphod Beeblebrox." << std::endl;
 }

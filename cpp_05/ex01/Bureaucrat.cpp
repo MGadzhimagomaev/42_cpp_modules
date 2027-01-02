@@ -68,7 +68,6 @@ void	Bureaucrat::signForm(Form& f)
 	try {
 		f.beSigned(*this);
 		std::cout << _name << " signed " << f.getName() << std::endl;
-
 	}
 	catch (std::exception& e)
 	{

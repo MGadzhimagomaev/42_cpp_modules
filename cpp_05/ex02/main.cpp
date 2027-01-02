@@ -1,51 +1,60 @@
+#include "Bureaucrat.hpp"
 #include "AForm.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
+#include <cstdlib>
+#include <ctime>
 
-int	main()
+int main()
 {
-	std::cout << "----------Test 1: Form constructors----------" << std::endl;
-	AForm f1;
-	std::cout << f1 << std::endl;
-	AForm permit("Permit", 50, 25);
-	std::cout << permit << std::endl;
-	std::cout<< std::endl << "---Trying to create one with grade to sign too high---" << std::endl;
-	{
-		try {
-		AForm f("tooHigh", 0, 25);
-		std::cout << f << std::endl;
-		}
-		catch (std::exception& e) {
-			std::cout << e.what() << std::endl;
-		}
-	}
-	std::cout<< std::endl << "---Trying to create one with grade to execute too low---" << std::endl;
-	{
-		try {
-			AForm f("tooLow", 50, 151);
-			std::cout << f << std::endl;
-		}
-		catch (std::exception& e) {
-			std::cout << e.what() << std::endl;
-		}
-	}
+	std::srand(std::time(NULL)); // once, for the robotomy's 50%
+
+	std::cout << "----------Test 1: The three forms----------" << std::endl;
+	ShrubberyCreationForm shrub("home");
+	RobotomyRequestForm robot("Marvin");
+	PresidentialPardonForm pardon("Arthur Dent");
+	std::cout << shrub << std::endl << robot << std::endl << pardon << std::endl << std::endl;
+
+	std::cout << "----------Test 2: Executing an unsigned form----------" << std::endl;
+	Bureaucrat boss("Boss", 1);
+	std::cout << boss << std::endl;
+	boss.executeForm(pardon); // not signed yet
 	std::cout << std::endl;
 
-	std::cout << "----------Test 2: Signing----------" << std::endl;
-	Bureaucrat low("Low", 51);
-	Bureaucrat exact("Exact", 50);
-	std::cout << low << std::endl << exact << std::endl;
-	std::cout<< std::endl << "---" << low.getName() << " tries to sign " << permit.getName() << "---" << std::endl;
-	low.signForm(permit); // signForm catches the exception itself
-	std::cout << permit << std::endl;
-	std::cout<< std::endl << "---" << exact.getName() << " tries to sign " << permit.getName() << "---" << std::endl;
-	exact.signForm(permit); // grade 50 is exactly enough for a form that needs 50
-	std::cout << permit << std::endl << std::endl;
+	std::cout << "----------Test 3: Signing----------" << std::endl;
+	Bureaucrat newbie("Newbie", 150);
+	std::cout << newbie << std::endl;
+	newbie.signForm(shrub); // needs 145
+	boss.signForm(shrub);
+	boss.signForm(robot);
+	boss.signForm(pardon);
+	std::cout << shrub << std::endl << robot << std::endl << pardon << std::endl << std::endl;
 
-	std::cout << "----------Test 3: Copying a signed form----------" << std::endl;
-	AForm copy(permit);
+	std::cout << "----------Test 4: Executing with a grade too low----------" << std::endl;
+	Bureaucrat middle("Middle", 40);
+	std::cout << middle << std::endl;
+	middle.executeForm(robot); // needs 45: works
+	middle.executeForm(pardon); // needs 5: fails
+	std::cout << std::endl;
+
+	std::cout << "----------Test 5: Executing every form----------" << std::endl;
+	boss.executeForm(shrub); // creates home_shrubbery once step 5 is done
+	boss.executeForm(pardon);
+	std::cout << std::endl << "---The robotomy, four times---" << std::endl;
+	for (int i = 0; i < 4; i++)
+	boss.executeForm(robot); // about half succeed once step 4 is done
+	std::cout << std::endl;
+
+	std::cout << "----------Test 6: Copying a signed form----------" << std::endl;
+	PresidentialPardonForm copy(pardon);
 	std::cout << copy << std::endl;
-	AForm other("Other", 100, 100);
-	other = permit; // keeps its own name and grades, takes only the signed status
-	std::cout << other << std::endl << std::endl;
+	boss.executeForm(copy); // the copy is signed too, and keeps the target
+	std::cout << std::endl;
 
-	return 0;
+	std::cout << "----------Test 7: A shrubbery that can't create its file----------" << std::endl;
+	ShrubberyCreationForm broken("nofolder/home"); // this folder doesn't exist
+	boss.signForm(broken);
+	boss.executeForm(broken);
+	std::cout << std::endl;
 }
