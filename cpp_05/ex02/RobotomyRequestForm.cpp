@@ -28,5 +28,5 @@ void	RobotomyRequestForm::executeAction() const {
 	if (std::rand() % 2 == 1)
 		std::cout << _target << " has been robotomized successfully" << std::endl;
 	else
-		std::cout <<" The robotomy on " << _target << " failed" << std::endl;
+		std::cout <<"The robotomy on " << _target << " failed" << std::endl;
 }
