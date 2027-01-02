@@ -33,13 +33,10 @@ void	ShrubberyCreationForm::executeAction() const {
 
 	if (!file.is_open())
 		throw FileOpenException();
-	for (int i = 0; i < 3; i++)
-		{
-			file << " /\\" << std::endl;
-			file << " / \\" << std::endl;
-			file << " / \\" << std::endl;
-			file << " /______\\" << std::endl;
-			file << " ||" << std::endl;
-			file << std::endl;
-		}
+	file << "    /\\" << std::endl;
+	file << "   /  \\" << std::endl;
+	file << "  /    \\" << std::endl;
+	file << " /______\\" << std::endl;
+	file << "    ||" << std::endl;
+	file << std::endl;
 }
