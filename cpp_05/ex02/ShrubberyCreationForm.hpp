@@ -9,15 +9,14 @@
 class	ShrubberyCreationForm : public AForm {
 	public:
 		ShrubberyCreationForm();
-		ShrubberyCreationForm(const AForm& other);
-		ShrubberyCreationForm& operator=(const AForm& other);
-		virtual ~ShrubberyCreationForm();
-		virtual void 		executeAction() const = 0;
+		ShrubberyCreationForm(const std::string&	target);
+		ShrubberyCreationForm(const ShrubberyCreationForm& other);
+		ShrubberyCreationForm& operator=(const ShrubberyCreationForm& other);
+		virtual	~ShrubberyCreationForm();
+		void	executeAction() const;
 
 	private:
 		const std::string	_target;
 };
-
-std::ostream& operator<<(std::ostream& out, const AForm& b);
 
 #endif

@@ -20,7 +20,6 @@ class	AForm {
 		int					getGradeToSign()	const;
 		int					getGradeToExecute()	const;
 		void				execute(const Bureaucrat& executor) const;
-		virtual void 		executeAction() const = 0;
 
 		class GradeTooHighException : public std::exception
 		{
@@ -45,6 +44,9 @@ class	AForm {
 		bool				_isSigned;
 		const int			_gradeToSign;
 		const int			_gradeToExecute;
+
+	protected:
+		virtual void 		executeAction() const = 0;
 };
 
 std::ostream& operator<<(std::ostream& out, const AForm& b);

@@ -9,10 +9,11 @@
 class	RobotomyRequestForm : public AForm {
 	public:
 		RobotomyRequestForm();
-		RobotomyRequestForm(const AForm& other);
-		RobotomyRequestForm& operator=(const AForm& other);
+		RobotomyRequestForm(const std::string&	target);
+		RobotomyRequestForm(const RobotomyRequestForm& other);
+		RobotomyRequestForm& operator=(const RobotomyRequestForm& other);
 		virtual ~RobotomyRequestForm();
-		virtual void 		executeAction() const = 0;
+		virtual void 		executeAction() const;
 
 	private:
 		const std::string	_target;

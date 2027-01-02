@@ -9,15 +9,14 @@
 class	PresidentialPardonForm : public AForm {
 	public:
 		PresidentialPardonForm();
-		PresidentialPardonForm(const AForm& other);
-		PresidentialPardonForm& operator=(const AForm& other);
+		PresidentialPardonForm(const std::string&	target);
+		PresidentialPardonForm(const PresidentialPardonForm& other);
+		PresidentialPardonForm& operator=(const PresidentialPardonForm& other);
 		virtual ~PresidentialPardonForm();
-		virtual void 		executeAction() const = 0;
+		virtual void 		executeAction() const;
 
 	private:
 		const std::string	_target;
 };
-
-std::ostream& operator<<(std::ostream& out, const AForm& b);
 
 #endif
