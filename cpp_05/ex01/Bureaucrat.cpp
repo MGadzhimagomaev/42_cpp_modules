@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 Bureaucrat::Bureaucrat(void) : _name("Default"), _grade(150) {
 	std::cout << "Default constructor called" << std::endl;
@@ -60,4 +61,17 @@ std::ostream& operator<<(std::ostream& out, const Bureaucrat& b)
 {
 	out << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";
 	return out;
+}
+
+void	Bureaucrat::signForm(Form& f)
+{
+	try {
+		f.beSigned(*this);
+		std::cout << _name << " signed " << f.getName() << std::endl;
+
+	}
+	catch (std::exception& e)
+	{
+		std::cout << _name << " couldn't sign " << f.getName() << " because " << e.what() << std::endl;
+	}
 }

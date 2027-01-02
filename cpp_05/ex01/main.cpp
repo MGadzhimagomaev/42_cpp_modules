@@ -1,8 +1,10 @@
-#include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 int	main()
 {
-	std::cout << "----------Test 1: default constructor----------" << std::endl;
+	std::cout << "----------Test 1: Creating form----------" << std::endl;
+	Form f1;
+
 	Bureaucrat a;
 	std::cout << a << std::endl;
 	std::cout<< std::endl << "---Trying to demote " << a.getName() << "---" << std::endl;
